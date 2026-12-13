@@ -1,0 +1,51 @@
+.video-player { display: flex; flex-direction: column; gap: 14px; }
+
+.video-frame {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  aspect-ratio: 9 / 16;
+  background: #000;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.video-element { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.video-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.video-meta div {
+  padding: 8px 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.video-meta dt { font-size: 11px; color: var(--text-dim); }
+.video-meta dd { margin: 2px 0 0; font-size: 12.5px; font-family: var(--font-mono); }
+
+.video-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: center;
+  font-size: 12.5px;
+  color: var(--accent);
+}
+.video-download:hover { text-decoration: underline; }
+
+.video-player-empty {
+  aspect-ratio: 9 / 16;
+  max-width: 340px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+}

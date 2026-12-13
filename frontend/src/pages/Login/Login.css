@@ -1,0 +1,16 @@
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.login-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 55% at 30% 12%, rgba(139, 92, 246, 0.22), transparent 70%),
+    radial-gradient(50% 45% at 75% 8%, rgba(34, 211, 238, 0.14), transparent 70%);
+  pointer-events: none;
+}

@@ -1,0 +1,4 @@
+.music-upload { display: flex; flex-direction: column; gap: 12px; }
+.music-upload-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.music-upload input[type="file"] { padding: 7px 10px; font-size: 12.5px; }
+.music-upload .btn { justify-content: center; }

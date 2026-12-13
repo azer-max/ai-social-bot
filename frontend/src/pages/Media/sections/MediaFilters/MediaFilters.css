@@ -1,0 +1,27 @@
+.media-filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+
+.media-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow-x: auto;
+  max-width: 100%;
+}
+.media-tab {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.media-tab:hover { color: var(--text); }
+.media-tab.is-active { background: var(--brand-soft); color: #ddd6fe; }
+
+.media-total { font-size: 12.5px; color: var(--text-muted); }

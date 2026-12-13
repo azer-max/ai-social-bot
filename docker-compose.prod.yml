@@ -1,0 +1,111 @@
+# Production stack for a shared VPS.
+#   docker compose -f docker-compose.prod.yml up -d --build
+# Needs (both git-ignored, chmod 600):
+#   .env              POSTGRES_PASSWORD=..., optional PUBLIC_PORT (default 8080)
+#   backend/.env.prod app settings; DATABASE_URL must use the same password
+# Only the frontend publishes a host port; Postgres and Redis stay on the internal network.
+name: ai-social-studio
+
+x-backend-env: &backend-env
+  STORAGE_ROOT: /data/storage
+  AUDIO_ROOT: /data/assets/audio
+  FFMPEG_PATH: ffmpeg
+  FFPROBE_PATH: ffprobe
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: ai-social-studio-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: studio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ai_social_studio
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U studio -d ai_social_studio"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: ai-social-studio-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    networks: [internal]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    image: ai-social-studio-backend:latest
+    container_name: ai-social-studio-api
+    restart: unless-stopped
+    env_file: ./backend/.env.prod
+    environment:
+      <<: *backend-env
+    volumes:
+      - storage-data:/data/storage
+      - ./assets/audio:/data/assets/audio
+    networks: [internal]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 10
+
+  worker:
+    build: ./backend
+    image: ai-social-studio-backend:latest
+    container_name: ai-social-studio-worker
+    restart: unless-stopped
+    command: ["arq", "app.workers.settings.WorkerSettings"]
+    env_file: ./backend/.env.prod
+    environment:
+      <<: *backend-env
+      RUN_TELEGRAM_BOT: "false"
+    volumes:
+      - storage-data:/data/storage
+      - ./assets/audio:/data/assets/audio
+    networks: [internal]
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    image: ai-social-studio-frontend:latest
+    container_name: ai-social-studio-web
+    restart: unless-stopped
+    ports:
+      - "${PUBLIC_PORT:-8080}:3000"
+    networks: [internal]
+    depends_on:
+      backend:
+        condition: service_healthy
+
+networks:
+  internal:
+    name: ai-social-studio-net
+
+volumes:
+  postgres-data:
+    name: ai-social-studio-postgres-data
+  redis-data:
+    name: ai-social-studio-redis-data
+  storage-data:
+    name: ai-social-studio-storage

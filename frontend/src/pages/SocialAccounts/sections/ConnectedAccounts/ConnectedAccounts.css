@@ -1,0 +1,35 @@
+.accounts-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+
+.account-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+.account-row.is-active { border-color: rgba(34, 197, 94, 0.4); }
+
+.account-avatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface-2);
+}
+
+.account-info { flex: 1; min-width: 0; }
+.account-name { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-weight: 600; }
+.account-active { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 500; color: #86efac; }
+.account-meta { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); text-transform: none; }
+.account-scopes { margin: 2px 0 0; font-size: 11px; color: var(--text-dim); word-break: break-all; }
+.account-error { margin: 4px 0 0; font-size: 12px; color: #fca5a5; word-break: break-word; }
+
+@media (max-width: 640px) {
+  .account-row { flex-wrap: wrap; }
+  .account-info { flex-basis: calc(100% - 50px); }
+}

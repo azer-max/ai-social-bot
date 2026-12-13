@@ -1,0 +1,27 @@
+.tg-thread {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.tg-message { display: flex; gap: 10px; align-items: flex-start; }
+.tg-message-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+.is-in .tg-message-icon { background: rgba(41, 169, 235, 0.15); color: var(--telegram); }
+.is-out .tg-message-icon { background: var(--brand-soft); color: var(--brand); }
+
+.tg-message-body { min-width: 0; flex: 1; }
+.tg-message-meta { margin: 2px 0 0; font-size: 11.5px; color: var(--text-dim); }
+.tg-message-text { margin: 3px 0 0; font-size: 13px; white-space: pre-line; word-break: break-word; }
+.tg-message-file { margin: 3px 0 0; color: var(--text-muted); }

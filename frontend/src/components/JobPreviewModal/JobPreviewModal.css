@@ -1,0 +1,16 @@
+.job-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.job-preview-copy { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.job-preview-hook { margin: 0; font-weight: 700; font-size: 16px; }
+.job-preview-caption { margin: 0; color: var(--text-muted); white-space: pre-line; }
+.job-preview-cta { margin: 0; color: var(--accent); }
+.job-preview-tags { margin: 0; color: var(--brand); font-size: 13px; word-break: break-word; }
+
+@media (max-width: 720px) {
+  .job-preview { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,26 @@
+.env-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; }
+
+.env-list { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.env-list div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 10px; }
+.env-list dt { font-size: 12.5px; color: var(--text-muted); }
+.env-list dd { margin: 0; font-size: 13px; word-break: break-all; }
+.env-list dd.is-bad { color: #fca5a5; font-weight: 600; }
+
+.env-secrets { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.env-secrets li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  font-size: 12.5px;
+}
+.env-secrets li.is-set svg { color: var(--success); }
+.env-secrets li.is-missing svg { color: var(--text-dim); }
+.env-secret-state { margin-left: auto; font-size: 11.5px; color: var(--text-dim); }
+
+@media (max-width: 860px) {
+  .env-layout { grid-template-columns: 1fr; }
+  .env-list div { grid-template-columns: 1fr; gap: 0; }
+}

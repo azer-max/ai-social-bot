@@ -1,0 +1,6 @@
+.ai-settings-warning { margin: 4px 0 0; font-size: 11.5px; color: #fcd34d; }
+.ai-settings-toggle { grid-column: span 2; align-self: center; }
+
+@media (max-width: 640px) {
+  .ai-settings-toggle { grid-column: auto; }
+}

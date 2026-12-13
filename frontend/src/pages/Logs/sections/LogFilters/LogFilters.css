@@ -1,0 +1,46 @@
+.log-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.log-filters .field { width: auto; min-width: 130px; padding-top: 7px; padding-bottom: 7px; }
+
+.log-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 220px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  color: var(--text-dim);
+}
+.log-search:focus-within { border-color: var(--brand); box-shadow: var(--ring); }
+.log-search input { flex: 1; min-width: 0; padding: 8px 0; border: 0; background: none; outline: none; }
+
+.log-filters .log-job { min-width: 0; width: 90px; }
+.log-date { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-dim); }
+.log-filters .log-date .field { min-width: 0; color-scheme: dark; }
+
+.log-live { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+.log-live input { accent-color: var(--success); }
+
+.log-job-chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+@media (max-width: 640px) {
+  .log-filters .field, .log-date { flex: 1 1 140px; }
+  .log-search { flex-basis: 100%; }
+}

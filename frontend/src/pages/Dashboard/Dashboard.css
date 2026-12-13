@@ -1,0 +1,8 @@
+.dashboard-page { display: flex; flex-direction: column; gap: 22px; }
+
+.dashboard-error {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  color: #fca5a5;
+}

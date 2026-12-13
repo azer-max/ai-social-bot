@@ -1,0 +1,37 @@
+# Secrets
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+frontend/dist/
+
+# Runtime data
+storage/**
+!storage/.gitkeep
+assets/audio/**/*
+!assets/audio/**/
+!assets/audio/**/.gitkeep
+*.log
+*.mp4
+*.mov
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+
+# macOS AppleDouble
+._*
+.DS_Store

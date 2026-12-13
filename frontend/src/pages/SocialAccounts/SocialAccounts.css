@@ -1,0 +1,8 @@
+.social-page { display: flex; flex-direction: column; gap: 18px; }
+
+.social-error {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  color: #fca5a5;
+}

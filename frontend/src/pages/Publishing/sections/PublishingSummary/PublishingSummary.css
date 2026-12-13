@@ -1,0 +1,24 @@
+.publishing-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+.publishing-platform {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.platform-tiktok { box-shadow: inset 3px 0 0 var(--tiktok); }
+.platform-facebook { box-shadow: inset 3px 0 0 var(--facebook); }
+
+.publishing-platform header { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+.publishing-platform-name { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; }
+.publishing-platform-account { margin: 0; font-size: 13px; }
+.publishing-platform-error { margin: 0; font-size: 12px; color: #fca5a5; word-break: break-word; }
+.publishing-platform-note { margin: 0; font-size: 12px; color: var(--text-dim); }
+
+@media (max-width: 760px) {
+  .publishing-summary { grid-template-columns: 1fr; }
+}

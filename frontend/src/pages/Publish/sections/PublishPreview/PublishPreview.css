@@ -1,0 +1,5 @@
+@media (min-width: 961px) {
+  .publish-preview { position: sticky; top: calc(var(--topbar-height) + 18px); }
+}
+
+.publish-preview-music { margin: 12px 0 0; font-size: 12.5px; color: var(--text-muted); }

@@ -1,0 +1,40 @@
+.chart { position: relative; width: 100%; }
+
+.chart-svg { display: block; width: 100%; overflow: visible; }
+
+.chart-grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 4; }
+
+.chart-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 10.5px;
+  color: var(--text-dim);
+}
+.chart-axis span { flex: 1; text-align: center; white-space: nowrap; }
+.chart-axis-hidden { visibility: hidden; }
+
+.chart-legend {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.chart-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-radius: 2px;
+}
+
+.chart-empty {
+  position: absolute;
+  inset: 0 0 24px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-dim);
+}

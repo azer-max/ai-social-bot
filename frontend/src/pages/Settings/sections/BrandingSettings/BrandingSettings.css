@@ -1,0 +1,15 @@
+.branding-settings { display: flex; flex-direction: column; gap: 16px; }
+
+.branding-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+.branding-input:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.branding-mode { max-width: 360px; }
+
+.branding-mode .field:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.branding-mode-warning { color: var(--warning); }
+
+@media (max-width: 900px) {
+  .branding-fields { grid-template-columns: 1fr; }
+}

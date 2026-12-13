@@ -1,0 +1,16 @@
+export const TELEGRAM_COMMANDS = [
+  ["/start", "Welcome message and your chat id"],
+  ["/menu [number]", "Options menu for a job: video only, AI-edit images, publish, or everything"],
+  ["/images [number]", "1. AI-edit the images (redoes them if they already exist)"],
+  ["/video [number]", "2. Make the video (edits images first if needed)"],
+  ["/publish [number]", "3. Publish the video (asks for confirmation; makes images and video first if needed)"],
+  ["/all [number]", "Images → video → publish in one go"],
+  ["/mode [ask|images|video|all]", "What new photos do (default: ask = show the options menu)"],
+  ["/status", "System and integration status"],
+  ["/jobs", "Your recent jobs"],
+  ["/latest", "Latest job with action buttons"],
+  ["/retry [number]", "Retry a failed job"],
+  ["/cancel [number]", "Cancel a job"],
+  ["/photo", "How to send images"],
+  ["/help", "List all commands"],
+];

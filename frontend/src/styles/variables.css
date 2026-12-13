@@ -1,0 +1,59 @@
+:root {
+  --bg: #0b0d14;
+  --bg-elevated: #11141e;
+  --surface: #151925;
+  --surface-2: #1b2030;
+  --surface-hover: #212739;
+  --border: #262c3f;
+  --border-strong: #353d55;
+
+  --text: #e7e9f0;
+  --text-muted: #9097ad;
+  --text-dim: #646b82;
+
+  --brand: #8b5cf6;
+  --brand-strong: #7c3aed;
+  --brand-soft: rgba(139, 92, 246, 0.14);
+  --accent: #22d3ee;
+  --accent-soft: rgba(34, 211, 238, 0.12);
+
+  --success: #22c55e;
+  --success-soft: rgba(34, 197, 94, 0.14);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.14);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.14);
+  --info: #3b82f6;
+  --info-soft: rgba(59, 130, 246, 0.14);
+
+  --tiktok: #ff2d55;
+  --facebook: #1877f2;
+  --telegram: #29a9eb;
+  --gemini: #8e75ff;
+
+  --font-sans: "Inter", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.5);
+  --ring: 0 0 0 3px rgba(139, 92, 246, 0.35);
+
+  --transition-fast: 120ms ease;
+  --transition: 200ms ease;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --sidebar-width: 248px;
+  --topbar-height: 60px;
+  --container-max: 1440px;
+}

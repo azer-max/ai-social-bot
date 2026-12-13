@@ -1,0 +1,9 @@
+.recent-jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .recent-jobs-grid { grid-template-columns: 1fr; }
+}

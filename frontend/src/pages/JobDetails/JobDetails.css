@@ -1,0 +1,19 @@
+.job-details { display: flex; flex-direction: column; gap: 18px; }
+
+.job-details-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.job-details-side,
+.job-details-main { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+@media (min-width: 1101px) {
+  .job-details-side { position: sticky; top: calc(var(--topbar-height) + 18px); }
+}
+
+@media (max-width: 1100px) {
+  .job-details-grid { grid-template-columns: 1fr; }
+}

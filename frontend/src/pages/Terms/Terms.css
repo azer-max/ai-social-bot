@@ -1,0 +1,10 @@
+.terms-page {
+  min-height: 100vh;
+  padding: var(--space-8) var(--space-4);
+}
+
+@media (max-width: 640px) {
+  .terms-page {
+    padding: var(--space-4) var(--space-3);
+  }
+}

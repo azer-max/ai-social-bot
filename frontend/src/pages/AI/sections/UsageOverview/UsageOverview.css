@@ -1,0 +1,20 @@
+.usage-overview { display: flex; flex-direction: column; gap: 14px; }
+.usage-skeleton { height: 320px; border-radius: var(--radius-lg); }
+
+.usage-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+.usage-range { display: flex; padding: 3px; border-radius: var(--radius-sm); background: var(--bg-elevated); border: 1px solid var(--border); }
+.usage-range button {
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.usage-range button.is-active { background: var(--brand-soft); color: #ddd6fe; }
+
+@media (max-width: 900px) {
+  .usage-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

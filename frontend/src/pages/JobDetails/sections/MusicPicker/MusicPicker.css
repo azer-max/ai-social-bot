@@ -1,0 +1,19 @@
+.music-picker { display: flex; gap: 8px; }
+.music-picker .field { flex: 1; min-width: 0; }
+
+.music-picker-play {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+}
+.music-picker-play:hover { border-color: var(--brand); color: var(--brand); }
+
+.music-picker-empty { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: var(--text-muted); }
+.music-picker-save { margin-top: 10px; }
+.music-picker-hint { margin: 10px 0 0; font-size: 12px; color: var(--text-dim); }
